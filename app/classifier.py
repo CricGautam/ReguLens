@@ -10,6 +10,8 @@ DOCUMENT_KEYWORDS = {
     "internal_policy": [
         "internal policy", "security policy", "standard operating procedure",
         "sop", "company policy", "access control policy",
+        "nc-pol", "approval status", "retention schedule", "document id:",
+        "effective date", "data retention", "disposal standard",
     ],
     "contract": [
         "agreement", "contract", "vendor agreement",

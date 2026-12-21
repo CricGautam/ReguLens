@@ -1,0 +1,21 @@
+evidence_status,mapping_status,submitted_status,policy_gap,evidence_confidence,text,label
+NO_GAP_IDENTIFIED,MAPPED,NONE,false,0.900,Supporting evidence complete and policy mapped,LOW
+NO_GAP_IDENTIFIED,MAPPED,NO_GAP_IDENTIFIED,false,0.850,Evidence verified and supporting policy exists,LOW
+NO_GAP_IDENTIFIED,MAPPED,COMPLETE,false,0.950,Quarterly access review evidence complete and signed off,LOW
+NO_GAP_IDENTIFIED,MAPPED,NONE,false,0.880,Backup restoration test verified and policy aligned,LOW
+NO_GAP_IDENTIFIED,MAPPED,NO_GAP_IDENTIFIED,false,0.920,Encryption configuration verified against internal policy,LOW
+NO_GAP_IDENTIFIED,MAPPED,NONE,false,0.850,Privileged access MFA logs complete for period,LOW
+POTENTIAL_EVIDENCE_GAP,MAPPED,NONE,false,0.500,Missing quarterly evidence with mapped policy,MEDIUM
+POTENTIAL_EVIDENCE_GAP,MAPPED,NONE,false,0.500,Outdated access review evidence requires review,MEDIUM
+POTENTIAL_EVIDENCE_GAP,MAPPED,NONE,false,0.500,Partial evidence for mapped control,MEDIUM
+POTENTIAL_EVIDENCE_GAP,MAPPED,NONE,false,0.500,Certificate or restoration testing overdue,MEDIUM
+POTENTIAL_EVIDENCE_GAP,MAPPED,NONE,false,0.500,Periodic access review evidence is outdated or incomplete,MEDIUM
+POTENTIAL_EVIDENCE_GAP,MAPPED,NONE,false,0.450,Vendor assessment evidence pending Q4 refresh,MEDIUM
+NO_EVIDENCE,MAPPED,NONE,false,0.250,Required evidence missing for mapped control,HIGH
+NO_EVIDENCE,POLICY_GAP,NONE,true,0.250,Policy gap and missing evidence,HIGH
+INSUFFICIENT_EVIDENCE,LOW_CONFIDENCE,INSUFFICIENT_EVIDENCE,true,0.250,Weak policy and incomplete submitted evidence,HIGH
+POTENTIAL_EVIDENCE_GAP,LOW_CONFIDENCE,NONE,true,0.500,Low-confidence policy and unresolved evidence,HIGH
+NO_EVIDENCE,MAPPED,NONE,false,0.250,Incident acknowledgement missing,HIGH
+NO_EVIDENCE,MAPPED,NONE,false,0.250,Retention controls have no supporting synthetic evidence,HIGH
+NO_EVIDENCE,POLICY_GAP,NONE,true,0.200,No approved policy and no audit evidence for critical control,HIGH
+INSUFFICIENT_EVIDENCE,MAPPED,INSUFFICIENT_EVIDENCE,false,0.250,Submitted evidence rejected as insufficient during review,HIGH

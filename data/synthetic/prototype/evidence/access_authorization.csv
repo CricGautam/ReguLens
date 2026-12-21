@@ -1,0 +1,4 @@
+record_id,control_id,system,request_period,approval_date,requester,manager_approval,owner_approval,status,evidence_reference
+AA-2026-501,NC-AC-002,Customer Database,2026-Q4,2026-11-04,Support Analyst,Approved,Approved,Completed,EVD-AA-501
+AA-2026-502,NC-AC-002,Customer Database,2026-Q4,2026-11-18,Finance Analyst,Approved,Approved,Completed,EVD-AA-502
+AA-2026-503,NC-AC-002,Customer Database,2026-Q4,2026-12-01,Developer,Approved,Approved,Completed,EVD-AA-503

@@ -28,8 +28,16 @@ models/
 .vscode/
 
 .venv-test/
-data/reference/dpdp/regulations/*.pdf
+data/reference/**/*.pdf
+data/reference/
 requirements-lock.txt
+
+# Personal guides & local sample artifacts
+REGULENS_AIML_INTERVIEW_GUIDE.md
+REGULENS_AIML_INTERVIEW_GUIDE.pdf
+ReguLens_Workflow_and_Implementation_Guide.pdf
+NC-POL-DP-Data_Retention_v2.md
+project_structure.txt
 
 # Local development and debugging scripts
 /test_classifier.py
@@ -37,3 +45,7 @@ requirements-lock.txt
 /test_document_processor.py
 /test_pdf_extraction.py
 /verify_upload.py
+
+
+*.db-wal
+*.db-shm

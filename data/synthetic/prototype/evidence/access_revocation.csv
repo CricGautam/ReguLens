@@ -1,0 +1,3 @@
+event_id,control_id,employee,event_type,notification_time,revocation_time,status,approved_by,evidence_reference
+ARV-2026-41,NC-AC-005,EMP-8821,Termination,2026-10-12T16:10:00Z,2026-10-12T19:05:00Z,Completed,People Operations,EVD-ARV-041
+ARV-2026-52,NC-AC-005,EMP-7412,Role Change,2026-11-08T09:00:00Z,2026-11-09T15:30:00Z,Completed,System Owner,EVD-ARV-052

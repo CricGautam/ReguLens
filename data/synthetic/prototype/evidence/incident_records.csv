@@ -1,0 +1,4 @@
+incident_id,control_id,date_detected,date_reported,incident_type,affected_system,reportable,status,certin_reference,findings,evidence_reference
+INC-2026-17,NC-IR-001,2026-11-05T09:12:00Z,,Ransomware,Payment API,Yes,Under Investigation,,Malware isolated; scope assessment in progress,EVD-INC-017
+INC-2026-14,NC-IR-002,2026-10-21T14:10:00Z,2026-10-21T19:35:00Z,Unauthorized access,Admin Console,Yes,Reported,CERT-IN-2026-1841,Notification made within six hours,EVD-INC-014
+INC-2026-09,NC-IR-002,2026-09-12T02:30:00Z,,Data exfiltration,Customer Database,Yes,Missing,,No CERT-In acknowledgment retained,EVD-INC-009

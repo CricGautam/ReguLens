@@ -1,0 +1,3 @@
+record_id,control_id,account_name,review_period,review_date,reviewer,status,mfa_enabled,findings,evidence_reference
+PA-2026-12,NC-AC-004,platform-admin-01,2026-Q4,,,Missing,Yes,No quarterly privileged-account review record available,
+PA-2026-11,NC-AC-004,break-glass-admin,2026-Q4,2026-11-30,Identity Manager,Completed,Yes,Emergency account tested; no standing credentials,EVD-PA-002

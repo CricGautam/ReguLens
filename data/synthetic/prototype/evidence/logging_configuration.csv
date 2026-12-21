@@ -1,0 +1,4 @@
+record_id,control_id,system,check_date,status,retention_months,clock_sync,findings,evidence_reference
+LOG-2026-01,NC-LOG-002,Core Production,2026-11-30,Compliant,18,Yes,All production hosts synchronized,EVD-LOG-001
+LOG-2026-02,NC-LOG-003,SIEM,2026-11-30,Compliant,18,Yes,Security events collected and alerting active,EVD-LOG-002
+LOG-2025-04,NC-LOG-004,Legacy Audit Repository,2025-12-20,Outdated,12,Yes,Retention is below the current eighteen-month standard,EVD-LOG-OLD-001

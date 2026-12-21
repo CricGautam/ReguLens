@@ -4,23 +4,60 @@ text,label
 "Section 8 of the Act requires reasonable security safeguards for personal data",regulation
 "The regulatory authority published rules governing personal data processing",regulation
 "Statutory provisions establish penalties for noncompliance with the Act",regulation
+"Article 32 of the General Data Protection Regulation mandates technical and organizational measures",regulation
+"ISO/IEC 27001 Annex A defines information security control objectives and requirements",regulation
+"SOC 2 Trust Services Criteria establish security availability and confidentiality requirements",regulation
+"CERT-In Directions require reporting cyber security incidents within six hours of noticing",regulation
+"Data fiduciaries shall implement encryption access controls and logging under statutory rules",regulation
+"Regulatory framework governing cross-border data transfers and breach notification timelines",regulation
+"Official gazette notification specifying mandatory log retention for 180 days in Indian jurisdiction",regulation
+"Compliance mandate requiring periodic security testing and vulnerability assessment by law",regulation
+"Statutory regulation defining data principal rights consent withdrawal and erasure obligations",regulation
 "The company access control policy requires quarterly permission reviews",internal_policy
 "Employees must follow the internal information security policy",internal_policy
 "The organization mandates multifactor authentication for remote access",internal_policy
 "The approved standard operating procedure defines employee onboarding",internal_policy
 "Management requires all privileged accounts to follow access control procedures",internal_policy
+"Policy Owner: Chief Information Security Officer. Review Frequency: Annual. Scope: All production systems",internal_policy
+"Internal Policy NC-POL-AC establishes role-based access control and least privilege standards",internal_policy
+"All corporate laptops and databases containing customer data must use AES-256 encryption at rest",internal_policy
+"The Data Retention Policy specifies archival schedules and secure disposal of personal records",internal_policy
+"Our Incident Response Policy defines severity tiers escalation paths and post-incident review",internal_policy
+"Vendor Risk Management Policy requires security questionnaires before onboarding third parties",internal_policy
+"Change Management SOP mandates peer review and rollback plans for all production releases",internal_policy
+"Backup and Recovery Policy requires automated daily snapshots and quarterly restoration drills",internal_policy
+"Security Awareness Policy requires annual mandatory training for all full-time employees",internal_policy
 "This vendor agreement defines the responsibilities of both contracting parties",contract
 "The service level agreement establishes uptime and support commitments",contract
 "The contract specifies payment terms confidentiality and termination clauses",contract
 "The supplier shall deliver services according to the executed agreement",contract
 "The parties agree to comply with the contractual obligations described herein",contract
+"Data Processing Addendum between Customer and Processor governing sub-processor liability",contract
+"Master Services Agreement including indemnification limitation of liability and governing law",contract
+"Non-Disclosure Agreement restricting unauthorized disclosure of proprietary information",contract
+"Statement of Work detailing deliverables milestones fees and acceptance criteria",contract
+"Vendor contract renewal schedule and commercial pricing terms for cloud hosting",contract
 "The internal audit report identified missing access review approvals",audit_evidence
 "The audit evidence contains supporting access review records",audit_evidence
 "The control testing report documents exceptions found during the assessment",audit_evidence
 "The quarterly access review log contains reviewer signatures and timestamps",audit_evidence
 "The compliance auditor collected evidence supporting the security controls",audit_evidence
+"control_id: NC-AC-003 | review_period: 2026-Q3 | status: COMPLETE | reviewer: Security Lead",audit_evidence
+"control_id: NC-BAK-001 | test_date: 2026-08-15 | restoration_verified: true | status: PASS",audit_evidence
+"Q4 Security Audit Report summarizing sampled tickets configuration exports and evidence gaps",audit_evidence
+"Privileged access monthly attestation export with MFA verification status and ticket ID",audit_evidence
+"Backup restoration drill log showing recovery time objective met during quarterly test",audit_evidence
+"Vulnerability scan summary CSV listing scan_id host_count critical_findings and remediation_date",audit_evidence
+"Access revocation log showing leaver offboarding timestamps and HR termination ticket numbers",audit_evidence
+"Logging configuration screenshot and SIEM retention verification output for 180-day window",audit_evidence
+"Independent vendor audit attestation report noting conflicting observations on encryption",audit_evidence
 "The enterprise risk register identifies threats to information assets",risk_record
 "The risk assessment identifies high probability security incidents",risk_record
 "The incident report documents unauthorized access to sensitive information",risk_record
 "The risk mitigation plan assigns owners and remediation deadlines",risk_record
 "The organization recorded operational risks and their impact ratings",risk_record
+"Risk ID R-104: Unpatched critical vulnerability with likelihood 4 impact 5 residual score 20",risk_record
+"Security risk register entry tracking vendor data exposure and compensating control status",risk_record
+"Operational risk assessment matrix scoring business continuity and ransomware threats",risk_record
+"Threat modeling record evaluating credential stuffing and privilege escalation likelihood",risk_record
+"Risk treatment plan documenting risk acceptance sign-off and target closure quarter",risk_record

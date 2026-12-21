@@ -1,0 +1,14 @@
+control_id,control_name,evidence_document,required_period,required_frequency,expected_status
+NC-AC-003,Quarterly Access Reviews,access_reviews.csv,2026-Q1 through 2026-Q4,quarterly,OUTDATED_OR_MISSING
+NC-AC-002,Access Authorization,access_authorization.csv,2026-Q4,quarterly,COMPLETE
+NC-AC-004,Privileged Access,privileged_access.csv,2026-Q4,monthly,MISSING
+NC-AC-005,Access Revocation,access_revocation.csv,2026-Q4,per_event,COMPLETE
+NC-ENC-001,Encryption at Rest,configuration_evidence.csv,2026-12,continuous,COMPLETE
+NC-BAK-003,Restoration Testing,backup_restoration.csv,2026-H2,semiannual,OUTDATED
+NC-VUL-001,Vulnerability Testing,vulnerability_remediation.csv,2026-Q4,weekly,COMPLETE
+NC-VUL-002,Vulnerability Remediation,vulnerability_remediation.csv,2026-Q4,monthly,OUTDATED
+NC-IR-001,Incident Identification,incident_records.csv,2026-Q4,per_event,COMPLETE
+NC-IR-002,CERT-In Reporting,incident_records.csv,2026-Q4,per_reportable_incident,MISSING
+NC-LOG-002,Clock Synchronization,logging_configuration.csv,2026-12,continuous,COMPLETE
+NC-LOG-003,Log Preservation,logging_configuration.csv,2026-Q4,continuous,COMPLETE
+NC-LOG-004,Log Retention,logging_configuration.csv,2026-Q4,continuous,OUTDATED

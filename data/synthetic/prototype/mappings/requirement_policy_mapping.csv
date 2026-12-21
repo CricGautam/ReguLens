@@ -1,0 +1,23 @@
+mapping_id,regulation_id,legal_reference,requirement_code,control_id,control_name,policy_document,policy_status,expected_mapping_status,expected_evidence_status
+MAP-001,DPDP-RULES-2025,Rule 6(1)(b),REG-DPDP-R6-04,NC-AC-003,Quarterly Access Reviews,NC-POL-AC-Access_Control.md,current,MAPPED,OUTDATED_EVIDENCE
+MAP-002,DPDP-RULES-2025,Rule 6(1)(b),REG-DPDP-R6-03,NC-AC-002,Access Authorization,NC-POL-AC-Access_Control.md,current,MAPPED,COMPLETE
+MAP-003,DPDP-RULES-2025,Rule 6(1)(b),REG-DPDP-R6-05,NC-IR-001,Incident Identification,NC-POL-IR-Incident_Response.md,current,MAPPED,MISSING_EVIDENCE
+MAP-004,DPDP-RULES-2025,Rule 6(1)(b),REG-DPDP-R6-07,NC-DP-001,Personal Data Retention,NC-POL-DP-Data_Retention.md,weak,LOW_CONFIDENCE,MISSING_EVIDENCE
+MAP-005,GDPR-2016-679,Article 32(1)(a),REG-GDPR-32-01,NC-ENC-001,Encryption at Rest,NC-POL-ENC-Encryption.md,current,MAPPED,COMPLETE
+MAP-006,GDPR-2016-679,Article 32(1)(b),REG-GDPR-32-02,NC-BAK-001,Backup and Recovery,NC-POL-BAK-Backup_Recovery.md,current,MAPPED,COMPLETE
+MAP-007,GDPR-2016-679,Article 32(1)(c),REG-GDPR-32-03,NC-BAK-003,Restoration Testing,NC-POL-BAK-Backup_Recovery.md,current,MAPPED,OUTDATED_EVIDENCE
+MAP-008,GDPR-2016-679,Article 32(1)(d),REG-GDPR-32-04,NC-VUL-001,Vulnerability Testing,NC-POL-VUL-Vulnerability.md,current,MAPPED,COMPLETE
+MAP-009,GDPR-2016-679,Article 32(2),REG-GDPR-32-05,,Processor Security Arrangements,NC-POL-VEN-Vendor_Risk.md,current,POLICY_GAP,MISSING_EVIDENCE
+MAP-010,ISO-27001-2022,Annex A 5.15,REG-ISO-AC-01,NC-AC-001,Information Access Restriction,NC-POL-AC-Access_Control.md,current,MAPPED,COMPLETE
+MAP-011,ISO-27001:2022,Annex A 5.17,REG-ISO-AC-02,NC-AC-004,Authentication and Privileged Access,NC-POL-AC-Access_Control.md,current,MAPPED,COMPLETE
+MAP-012,ISO-27001:2022,Annex A 5.18,REG-ISO-AC-04,NC-AC-005,Access Revocation,NC-POL-AC-Access_Control.md,current,MAPPED,COMPLETE
+MAP-013,ISO-27001:2022,Annex A 5.18,REG-ISO-AC-05,NC-AC-003,Periodic Access Review,NC-POL-AC-Access_Control.md,current,MAPPED,MISSING_EVIDENCE
+MAP-014,SOC2-TSC-2022,CC6.1,REG-SOC2-CC6-01,NC-AC-001,Logical Access Authorization,NC-POL-AC-Access_Control.md,current,MAPPED,COMPLETE
+MAP-015,SOC2-TSC-2022,CC6.2,REG-SOC2-CC6-02,NC-AC-005,User Registration and Removal,NC-POL-AC-Access_Control.md,current,MAPPED,COMPLETE
+MAP-016,SOC2-TSC-2022,CC6.3,REG-SOC2-CC6-03,NC-AC-004,Privileged Account Management,NC-POL-AC-Access_Control.md,current,MAPPED,MISSING_EVIDENCE
+MAP-017,SOC2-TSC-2022,CC7.1,REG-SOC2-CC7-01,NC-VUL-002,Vulnerability Remediation,NC-POL-VUL-Vulnerability.md,current,MAPPED,OUTDATED_EVIDENCE
+MAP-018,CERT-IN-2022,Directions 70B 28.04.2022,REG-CERTIN-IR-01,NC-IR-001,Incident Identification,NC-POL-IR-Incident_Response.md,current,MAPPED,COMPLETE
+MAP-019,CERT-IN-2022,Directions 70B 28.04.2022,REG-CERTIN-IR-02,NC-IR-002,Incident Reporting,NC-POL-IR-Incident_Response.md,current,MAPPED,MISSING_EVIDENCE
+MAP-020,CERT-IN-2022,Directions 70B 28.04.2022,REG-CERTIN-IR-03,NC-LOG-003,Log Preservation,NC-POL-LOG-Logging_Monitoring.md,current,MAPPED,COMPLETE
+MAP-021,CERT-IN-2022,Directions 70B 28.04.2022,REG-CERTIN-IR-04,NC-LOG-002,Clock Synchronization,NC-POL-LOG-Logging_Monitoring.md,current,MAPPED,COMPLETE
+MAP-022,CERT-IN-2022,Directions 70B 28.04.2022,REG-CERTIN-IR-05,NC-LOG-004,Log Retention,NC-POL-LOG-Logging_Monitoring.md,current,MAPPED,OUTDATED_EVIDENCE

@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {"regulation_id":"DPDP-RULES-2025","source":"MeitY / India DPI Gazette","title":"Digital Personal Data Protection Rules, 2025","url":"https://www.meity.gov.in/","local_copy":"../../reference/dpdp/regulations/Digital Personal Data Protection Rules, 2025.pdf","verification":"Official PDF already retained in project reference data."},
+    {"regulation_id":"GDPR-2016-679","source":"EUR-Lex","title":"Regulation (EU) 2016/679 — Article 32","url":"https://eur-lex.europa.eu/eli/reg/2016/679/oj","verification":"Official consolidated regulation reference; local prototype is a testing abstraction."},
+    {"regulation_id":"ISO-27001-2022","source":"ISO","title":"ISO/IEC 27001:2022 Information Security Management Systems","url":"https://www.iso.org/standard/27001","local_reference":"ISO/IEC 27001:2022 public catalog entry; full licensed text not reproduced."},
+    {"regulation_id":"SOC2-TSC-2022","source":"AICPA & CIMA","title":"2017 Trust Services Criteria (with Revised Points of Focus — 2022)","url":"https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022","local_reference":"Public points-of-focus summary retained as a testing abstraction."},
+    {"regulation_id":"CERT-IN-2022","source":"CERT-In","title":"Directions under section 70B dated 28 April 2022","url":"https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf","local_copy":"../../reference/certin/certin.pdf","verification":"Official PDF downloaded and retained in project reference data."}
+  ]
+}

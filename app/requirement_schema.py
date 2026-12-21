@@ -6,8 +6,10 @@ class RegulatoryRequirement(BaseModel):
     requirement_text: str = Field(min_length=10)
     source_document: str = Field(min_length=5)
     source_page: int = Field(ge=1)
-
     parent_obligation: str = Field(min_length=10)
+
+    source_document_id: int | None = None
+    requirement_code_hint: str | None = None
 
     @field_validator("requirement_text")
     @classmethod
@@ -15,4 +17,3 @@ class RegulatoryRequirement(BaseModel):
         if not value.strip():
             raise ValueError("Requirement text cannot be empty")
         return value.strip()
-    

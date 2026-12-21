@@ -1,0 +1,4 @@
+record_id,control_id,system,configuration_item,check_date,status,baseline,evidence_reference
+CE-2026-ENC-01,NC-ENC-001,Customer Database,encryption_at_rest,2026-11-30,Compliant,AES-256 managed keys,EVD-ENC-001
+CE-2026-ENC-02,NC-ENC-001,Object Storage,encryption_at_rest,2026-11-30,Compliant,AES-256 managed keys,EVD-ENC-002
+CE-2026-ENC-03,NC-ENC-002,Public API,TLS configuration,2026-11-30,Compliant,TLS 1.2 minimum,EVD-ENC-003

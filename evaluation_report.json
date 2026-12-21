@@ -1,0 +1,223 @@
+{
+  "ml_models": {
+    "document_classifier": {
+      "model": "document_classifier",
+      "samples": 62,
+      "classes": {
+        "regulation": 14,
+        "internal_policy": 14,
+        "audit_evidence": 14,
+        "contract": 10,
+        "risk_record": 10
+      },
+      "cv_folds": 5,
+      "accuracy": 0.7419,
+      "macro_f1": 0.7462,
+      "avg_inference_ms": 0.497,
+      "per_class_f1": {
+        "audit_evidence": 0.7857,
+        "contract": 0.7778,
+        "internal_policy": 0.7857,
+        "regulation": 0.6452,
+        "risk_record": 0.7368
+      }
+    },
+    "query_router": {
+      "model": "query_router",
+      "samples": 40,
+      "classes": {
+        "regulatory": 10,
+        "policy_rag": 10,
+        "evidence": 10,
+        "multi_agent": 10
+      },
+      "cv_folds": 5,
+      "accuracy": 0.775,
+      "macro_f1": 0.7785,
+      "avg_inference_ms": 0.493,
+      "per_class_f1": {
+        "evidence": 0.9474,
+        "multi_agent": 0.6667,
+        "policy_rag": 0.9,
+        "regulatory": 0.6
+      }
+    },
+    "risk_severity": {
+      "model": "risk_severity",
+      "samples": 20,
+      "classes": {
+        "HIGH": 8,
+        "LOW": 6,
+        "MEDIUM": 6
+      },
+      "cv_folds": 5,
+      "accuracy": 0.95,
+      "macro_f1": 0.9521,
+      "avg_inference_ms": 7.076,
+      "per_class_f1": {
+        "HIGH": 0.9333,
+        "LOW": 1.0,
+        "MEDIUM": 0.9231
+      }
+    },
+    "document_classifier_real_docs": {
+      "tested_docs": 34,
+      "accuracy": 0.8235,
+      "macro_f1": 0.5977,
+      "mismatches": [
+        {
+          "filename": "ISO27001_2022_Access_Control.md",
+          "expected": "regulation",
+          "predicted": "internal_policy"
+        },
+        {
+          "filename": "SOC2_2022_Security.md",
+          "expected": "regulation",
+          "predicted": "audit_evidence"
+        },
+        {
+          "filename": "NC-POL-AUD-Audit_Evidence.md",
+          "expected": "internal_policy",
+          "predicted": "audit_evidence"
+        },
+        {
+          "filename": "NC-POL-BCP-Business_Continuity.md",
+          "expected": "internal_policy",
+          "predicted": "risk_record"
+        },
+        {
+          "filename": "NC-POL-DP-Data_Retention.md",
+          "expected": "internal_policy",
+          "predicted": "regulation"
+        },
+        {
+          "filename": "NC-POL-LOG-Logging_Monitoring.md",
+          "expected": "internal_policy",
+          "predicted": "audit_evidence"
+        }
+      ]
+    }
+  },
+  "rag": {
+    "semantic": {
+      "queries": 23,
+      "recall_at_1": 0.6957,
+      "recall_at_3": 0.8261,
+      "recall_at_5": 0.913,
+      "strict_control_at_3": 0.3478,
+      "mrr": 0.771,
+      "ndcg_at_5": 0.7869,
+      "avg_latency_ms": 19.96,
+      "p95_latency_ms": 14.95
+    },
+    "keyword": {
+      "queries": 23,
+      "recall_at_1": 0.8696,
+      "recall_at_3": 0.9565,
+      "recall_at_5": 1.0,
+      "strict_control_at_3": 0.4348,
+      "mrr": 0.9239,
+      "ndcg_at_5": 0.926,
+      "avg_latency_ms": 3.25,
+      "p95_latency_ms": 3.68
+    },
+    "hybrid_rrf": {
+      "queries": 23,
+      "recall_at_1": 0.7826,
+      "recall_at_3": 0.913,
+      "recall_at_5": 0.9565,
+      "strict_control_at_3": 0.4348,
+      "mrr": 0.8565,
+      "ndcg_at_5": 0.8487,
+      "avg_latency_ms": 15.15,
+      "p95_latency_ms": 16.28
+    },
+    "threshold_calibration": {
+      "current_threshold": 0.55,
+      "positive_min_conf": 0.464,
+      "positive_avg_conf": 0.6807,
+      "negative_max_conf": 0.3489,
+      "negative_avg_conf": 0.2715,
+      "sweep": {
+        "0.45": {
+          "tpr": 1.0,
+          "fpr": 0.0
+        },
+        "0.5": {
+          "tpr": 0.9565,
+          "fpr": 0.0
+        },
+        "0.55": {
+          "tpr": 0.9565,
+          "fpr": 0.0
+        },
+        "0.6": {
+          "tpr": 0.7391,
+          "fpr": 0.0
+        },
+        "0.65": {
+          "tpr": 0.6522,
+          "fpr": 0.0
+        }
+      }
+    }
+  },
+  "pii_shield": {
+    "samples": 4,
+    "tp": 6,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231,
+    "false_positives": [],
+    "missed": [
+      [
+        "PERSON",
+        "Rohan Kulkarni"
+      ]
+    ],
+    "avg_latency_ms": 18.0
+  },
+  "parsing": {
+    "regulations": {
+      "DPDP_Rules_2025_Rule_6.md": {
+        "extracted": 7,
+        "expected": 7,
+        "exact_match": true
+      },
+      "GDPR_Article_32.md": {
+        "extracted": 5,
+        "expected": 5,
+        "exact_match": true
+      },
+      "ISO27001_2022_Access_Control.md": {
+        "extracted": 5,
+        "expected": 5,
+        "exact_match": true
+      },
+      "SOC2_2022_Security.md": {
+        "extracted": 5,
+        "expected": 5,
+        "exact_match": true
+      },
+      "CERT_In_2022_Incident_Reporting.md": {
+        "extracted": 5,
+        "expected": 5,
+        "exact_match": true
+      }
+    },
+    "all_5_exact": true,
+    "sample_csv_chars": 944,
+    "sample_pdf_chars": 61667
+  },
+  "orchestration": {
+    "regulatory_agent_ms": 12.61,
+    "policy_agent_ms": 105.53,
+    "evidence_agent_ms": 84.15,
+    "risk_agent_ms": 21.87,
+    "reporting_agent_ms": 0.01,
+    "full_graph_with_2_hitl_ms": 274.35,
+    "report_generated": true
+  }
+}
