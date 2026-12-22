@@ -34,34 +34,41 @@ def initialize_database():
                 applicability TEXT,
                 effective_date TEXT,
                 expected_evidence TEXT,
+                source_document TEXT,
+                source_page INTEGER,
+                parent_obligation TEXT,
+                source_document_id INTEGER,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
 
         connection.executescript("""
         CREATE TABLE IF NOT EXISTS regulations (
-            id TEXT PRIMARY KEY,
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            regulation_code TEXT UNIQUE NOT NULL,
             name TEXT NOT NULL,
             jurisdiction TEXT,
-            regulation_code TEXT,
-            source_type TEXT,
             source_name TEXT,
             source_url TEXT,
-            local_reference_path TEXT,
+            is_active INTEGER NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
 
         CREATE TABLE IF NOT EXISTS regulation_versions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            regulation_id TEXT NOT NULL,
+            regulation_id INTEGER NOT NULL,
             document_id INTEGER,
-            version_label TEXT,
+            version_label TEXT NOT NULL,
             publication_date TEXT,
             effective_date TEXT,
-            status TEXT NOT NULL DEFAULT 'uploaded',
             source_pdf_path TEXT,
+            source_hash TEXT,
+            status TEXT NOT NULL DEFAULT 'uploaded',
             processing_error TEXT,
+            requirement_count INTEGER NOT NULL DEFAULT 0,
+            parent_version_id INTEGER,
+            processed_at TIMESTAMP,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (regulation_id) REFERENCES regulations(id),
             FOREIGN KEY (document_id) REFERENCES documents(id)
@@ -245,6 +252,7 @@ def initialize_database():
             ("Aarav Mehta", "aarav.mehta@novacart.example", "Admin", "ACTIVE"),
             ("Priya Nair", "priya.nair@novacart.example", "Compliance Officer", "ACTIVE"),
             ("Rohan Kulkarni", "rohan.kulkarni@novacart.example", "Reviewer", "ACTIVE"),
+            ("Gowtham", "gowtham@novacart.example", "Reviewer", "ACTIVE"),
             ("Kavya Iyer", "kavya.iyer@novacart.example", "Auditor", "ACTIVE"),
         ]
         user_columns = {
@@ -274,6 +282,36 @@ def initialize_database():
             connection.execute("ALTER TABLE review_decisions ADD COLUMN actor_email TEXT")
         if "actor_role" not in rev_columns:
             connection.execute("ALTER TABLE review_decisions ADD COLUMN actor_role TEXT")
+
+        req_columns = {
+            row[1] for row in connection.execute("PRAGMA table_info(regulatory_requirements)").fetchall()
+        }
+        if "source_document" not in req_columns:
+            connection.execute("ALTER TABLE regulatory_requirements ADD COLUMN source_document TEXT")
+        if "source_page" not in req_columns:
+            connection.execute("ALTER TABLE regulatory_requirements ADD COLUMN source_page INTEGER")
+        if "parent_obligation" not in req_columns:
+            connection.execute("ALTER TABLE regulatory_requirements ADD COLUMN parent_obligation TEXT")
+        if "source_document_id" not in req_columns:
+            connection.execute("ALTER TABLE regulatory_requirements ADD COLUMN source_document_id INTEGER")
+
+        reg_columns = {
+            row[1] for row in connection.execute("PRAGMA table_info(regulations)").fetchall()
+        }
+        if "is_active" not in reg_columns:
+            connection.execute("ALTER TABLE regulations ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1")
+
+        ver_columns = {
+            row[1] for row in connection.execute("PRAGMA table_info(regulation_versions)").fetchall()
+        }
+        if "requirement_count" not in ver_columns:
+            connection.execute("ALTER TABLE regulation_versions ADD COLUMN requirement_count INTEGER NOT NULL DEFAULT 0")
+        if "source_hash" not in ver_columns:
+            connection.execute("ALTER TABLE regulation_versions ADD COLUMN source_hash TEXT")
+        if "parent_version_id" not in ver_columns:
+            connection.execute("ALTER TABLE regulation_versions ADD COLUMN parent_version_id INTEGER")
+        if "processed_at" not in ver_columns:
+            connection.execute("ALTER TABLE regulation_versions ADD COLUMN processed_at TIMESTAMP")
 
         snap_columns = {
             row[1] for row in connection.execute("PRAGMA table_info(report_snapshots)").fetchall()

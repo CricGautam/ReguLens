@@ -1,9 +1,22 @@
-from app.Agents.regulatory_agent import regulatory_agent
-from app.Agents.policy_agent import policy_agent
 from app.Agents.evidence_agent import evidence_agent
+from app.Agents.policy_agent import policy_agent
+from app.Agents.regulatory_agent import regulatory_agent
+from app.database import get_connection
+
+
+def _get_doc_id(filename: str) -> int:
+    with get_connection() as conn:
+        row = conn.execute(
+            "SELECT id FROM documents WHERE filename = ? ORDER BY id DESC LIMIT 1",
+            (filename,),
+        ).fetchone()
+    if not row:
+        raise RuntimeError(f"Seeded document not found: {filename}")
+    return int(row["id"])
+
 
 state = {
-    "document_id": 29,
+    "document_id": _get_doc_id("DPDP_Rules_2025_Rule_6.md"),
     "rule_number": 6,
 }
 

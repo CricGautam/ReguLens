@@ -1,13 +1,27 @@
 from uuid import uuid4
 
-from app.Orchestration.compliance_graph import compliance_graph
 from langgraph.types import Command
+
+from app.Orchestration.compliance_graph import compliance_graph
+from app.database import get_connection
+
+
+def _get_doc_id(filename: str) -> int:
+    with get_connection() as conn:
+        row = conn.execute(
+            "SELECT id FROM documents WHERE filename = ? ORDER BY id DESC LIMIT 1",
+            (filename,),
+        ).fetchone()
+    if not row:
+        raise RuntimeError(f"Seeded document not found: {filename}")
+    return int(row["id"])
+
 
 thread_id = str(uuid4())
 result = compliance_graph.invoke(
     {
         "query": "Assess NovaCart compliance with DPDP Rules 2025 Rule 6.",
-        "document_id": 29,
+        "document_id": _get_doc_id("DPDP_Rules_2025_Rule_6.md"),
         "rule_number": 6,
     },
     config={"configurable": {"thread_id": thread_id}},
