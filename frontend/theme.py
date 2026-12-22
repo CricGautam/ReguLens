@@ -1,4 +1,5 @@
 import json
+import os
 import streamlit as st
 from api_client import API_BASE_URL, get_demo_personas, login_user
 
@@ -169,7 +170,7 @@ def _render_login_gate():
 
 def _render_floating_chatbot(token: str):
     safe_token = json.dumps(token)
-    safe_api_url = json.dumps(API_BASE_URL)
+    safe_api_url = json.dumps(os.environ.get("REGULENS_CHAT_API_URL", API_BASE_URL))
     st.html(f"""
     <style>
       #rl-chat-fab {{
