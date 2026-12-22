@@ -1,0 +1,17 @@
+.venv/
+.venv-test/
+.git/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+data/chroma_db/
+data/raw/
+data/processed/
+data/reference/
+models/
+REGULENS_AIML_INTERVIEW_GUIDE.md
+REGULENS_AIML_INTERVIEW_GUIDE.pdf
+ReguLens_Workflow_and_Implementation_Guide.pdf
+NC-POL-DP-Data_Retention_v2.md
