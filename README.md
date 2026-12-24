@@ -1,280 +1,159 @@
 # ReguLens
-### Enterprise AI-Powered Regulatory Compliance Intelligence System
 
-ReguLens is an AI-powered regulatory compliance intelligence system designed to help organizations process regulatory documents, retrieve relevant internal policies, map compliance obligations to organizational controls, and identify potential evidence gaps.
+### Enterprise Compound AI & Stateful Agentic GRC Platform
 
-The project combines **Natural Language Processing (NLP), Retrieval-Augmented Generation (RAG), local Large Language Models (LLMs), and rule-based compliance assessment**, with multi-agent orchestration planned as the next development phase.
+[![ReguLens CI](https://github.com/CricGautam/ReguLens/actions/workflows/ci.yml/badge.svg)](https://github.com/CricGautam/ReguLens/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?logo=fastapi&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-HITL%20Orchestration-1D4ED8)
+![Docker](https://img.shields.io/badge/Docker-Compose%20Ready-2496ED?logo=docker&logoColor=white)
 
-**Status:** Active Development | Functional Prototype
+**ReguLens** is a Compound AI Regulatory Compliance (GRC) intelligence platform built around a synthetic enterprise (**NovaCart**) and 5 regulatory frameworks (**DPDP Rules 2025**, **GDPR Art. 32**, **ISO/IEC 27001:2022**, **SOC 2**, and **CERT-In 2022**). It combines **LangGraph stateful multi-agent orchestration**, **Hybrid RAG with Reciprocal Rank Fusion (RRF)**, **3 cross-validated `scikit-learn` ML pipelines**, **spaCy/regex PII masking**, **selective local LLM reasoning (`Ollama / qwen3:4b`)**, and **enterprise RBAC + Audit Trail**.
 
-## 1. Problem Statement
+> **Video Walkthrough:** *(https://drive.google.com/file/d/13iZUh7sVUDCkshAK805qSPHI5SuxtR0W/view?usp=drive_link)*
 
-Organizations manage large volumes of regulatory documents, internal policies, operational procedures, audit records, and compliance evidence.
+---
 
-Manually identifying regulatory obligations, locating relevant controls, and validating supporting evidence can be time-consuming and difficult to trace.
+## 1. System Architecture
 
-ReguLens explores how AI-assisted document processing and retrieval can support these workflows while preserving source traceability and human oversight.
+```mermaid
+flowchart LR
+    UI["Streamlit UI<br/>(Multi-Page + Floating RAG Chat)"] -->|"Bearer Auth + RBAC"| API["FastAPI Gateway<br/>(app/main.py, app/auth.py)"]
+    API --> ING["Ingestion & PII Shield<br/>(PDF / MD / CSV · spaCy + Regex)"]
+    ING --> CHROMA[("ChromaDB<br/>all-MiniLM-L6-v2")]
+    API --> LG["LangGraph StateGraph<br/>(SqliteSaver Checkpoints)"]
 
-## 2. Implemented Features
+    subgraph Agents["Stateful Compliance Workflow + 2 HITL Gates"]
+        REG["Regulatory Agent"] --> POL["Policy Agent<br/>(Hybrid RRF + Borderline LLM)"]
+        POL --> G1{{"HITL #1:<br/>MAPPING_REVIEW"}}
+        G1 -->|"reject"| COR["Mapping Correction"] --> G1
+        G1 -->|"approve"| EV["Evidence Agent"]
+        EV --> G2{{"HITL #2:<br/>FINDINGS_REVIEW"}}
+        G2 -->|"remediate"| REM["Remediation Agent"] --> EV
+        G2 -->|"reject"| INV["Investigation"] --> EV
+        G2 -->|"approve"| RISK["Risk Agent<br/>(Rules + ML Severity)"]
+        RISK --> REP["Reporting Agent<br/>(Exec Narrative + ReportLab PDF)"]
+    end
 
-**Regulatory Document Processing**
-- PDF ingestion and text extraction using FastAPI and PDFPlumber.
-- Document classification using Python and Scikit-learn.
-- SQLite-based document metadata and processing-status tracking.
-- Structured regulatory requirement extraction and Pydantic validation.
-
-**Regulatory Knowledge Management**
-- Extracted and validated 7 requirements from Rule 6 of India's Digital Personal Data Protection Rules, 2025.
-- Stored legal references, applicability, effective dates, and source metadata in SQLite.
-
-**Retrieval-Augmented Generation**
-- Semantic document retrieval using Sentence Transformers and ChromaDB.
-- Persistent local vector storage for indexed policy content.
-- Integration with Qwen3 4B through Ollama for locally generated, document-grounded answers.
-
-**Compliance Evidence Assessment**
-- Regulatory obligation-to-control mapping.
-- Structured evidence assessment using synthetic enterprise records.
-- Identification of missing evidence and potential compliance gaps.
-
-## 3. Technology Stack
-
-| Component | Technology |
-|---|---|
-| Programming language | Python 3.12 |
-| Backend API | FastAPI, Uvicorn |
-| Data validation | Pydantic |
-| Document processing | PDFPlumber |
-| Machine learning | Scikit-learn |
-| Embeddings | Sentence Transformers |
-| Vector database | ChromaDB |
-| Local LLM | Qwen3 4B |
-| LLM runtime | Ollama |
-| Relational database | SQLite |
-
-## 4. System Architecture
-
-Current implementation:
-
-```text
-Regulatory Documents / Internal Policies
-                  |
-                  v
-          Document Ingestion
-             (FastAPI)
-                  |
-                  v
-        PDF Text Extraction
-            (PDFPlumber)
-                  |
-                  v
-      Classification / Validation
-        (Scikit-learn, Pydantic)
-                  |
-          +-------+--------+
-          |                |
-          v                v
-   Regulatory Data    Policy Documents
-      (SQLite)              |
-                            v
-                     Text Chunking
-                            |
-                            v
-                  Sentence Transformers
-                            |
-                            v
-                         ChromaDB
-                            |
-                     Semantic Search
-                            |
-                            v
-                    Ollama / Qwen3
-                            |
-                            v
-                   Grounded AI Answer
-
-Separate evidence-assessment workflow:
-
-Regulatory Requirement
-         |
-         v
-     Control Mapping
-         |
-         v
-    Evidence Records
-         |
-         v
-    Gap Assessment
-         |
-         v
-Potential Evidence Gap
+    LG --> Agents
+    POL <--> CHROMA
+    EV <--> SQL[("SQLite<br/>regulens.db")]
+    REP --> SQL
+    API <--> OLLAMA["Local Ollama<br/>(qwen3:4b + Fallback)"]
 ```
 
-The RAG question-answering and evidence-assessment workflows are currently implemented as separate services. Automated multi-agent orchestration is under development.
+---
 
-## 5. Verified Prototype Results
+## 2. Core Capabilities
 
-| Capability | Observed result |
+- **Multi-Format Ingestion & PII Shield (`app/document_processor.py`, `app/pii_shield.py`):**
+  Consistent ingestion for `.pdf`, `.md`, and `.csv` files. Masks `PERSON` (spaCy NER), `EMAIL`, and Indian `PHONE` entities before saving processed text or indexing into ChromaDB.
+- **Calibrated Hybrid RAG (`app/services/rag_service.py`):**
+  Fuses dense cosine similarity (`all-MiniLM-L6-v2` + ChromaDB HNSW) with stop-word-filtered lexical & control-ID matching via Reciprocal Rank Fusion (`k = 60`), calibrated at the `0.55` threshold (`95.65%` TPR, `0.00%` FPR).
+- **Stateful LangGraph Workflow & HITL (`app/Orchestration/compliance_graph.py`):**
+  Persists `ComplianceState` to `regulens_checkpoints.db` (`SqliteSaver`), pauses via `interrupt()` at `MAPPING_REVIEW` and `FINDINGS_REVIEW`, and supports cyclic rework loops for mapping corrections, investigations, and remediation assignments.
+- **Custom ML Pipelines & Selective Local LLM (`app/ML/`, `app/services/llm_service.py`):**
+  Three TF-IDF + Logistic Regression pipelines (`document_classifier`, `query_router`, `risk_severity`), paired with local Ollama (`qwen3:4b`) for the floating cross-tab assistant, borderline mapping rationales, and single-pass executive report narratives (each with automatic deterministic fallbacks).
+- **Enterprise GRC Governance (`app/auth.py`, `frontend/pages/`):**
+  - **4-Role RBAC:** `Admin`, `Compliance Officer`, `Reviewer` (Analyst), and `Auditor` (read-only) with PBKDF2-SHA256 passwords and HMAC-SHA256 Bearer tokens.
+  - **Owner-Locked Remediations:** Only the assigned remediation owner (or `Admin`) can update status/close a remediation task.
+  - **Inherent vs. Residual Risk & Audit Trail:** Closing remediations dynamically reduces Residual Risk; chronological `review_decisions` are displayed in the UI and exported inside **ReportLab PDF** and JSON reports.
+
+---
+
+## 3. Measured Evaluation Benchmarks
+
+Run `python evaluate_production_suite.py` (results saved in [evaluation_report.json](evaluation_report.json)):
+
+| Component | Metric | Measured Result |
+|---|---|---|
+| **Hybrid RAG (23 queries)** | Recall@3 / Recall@5 / MRR / NDCG@5 | **`0.9130`** / **`0.9565`** / **`0.8565`** / **`0.8487`** |
+| **RAG Threshold (`0.55`)** | True Positive Rate / False Positive Rate | **`95.65%`** TPR / **`0.00%`** FPR (`15.15 ms` avg) |
+| **Risk Severity ML** | 5-Fold CV Accuracy / Macro-F1 | **`95.00%`** / **`0.9521`** (`7.08 ms` inference) |
+| **Query Router ML** | 5-Fold CV Accuracy / Macro-F1 | **`77.50%`** / **`0.7785`** (`0.49 ms` inference) |
+| **Document Classifier ML** | 5-Fold CV / Real-Doc Accuracy (34 files) | **`74.19%`** CV / **`82.35%`** Real Docs |
+| **PII Shield** | Precision / Recall / F1 | **`1.0000`** / **`0.8571`** / **`0.9231`** (`18.0 ms`) |
+| **Requirement Parsing** | Exact Match Across All 5 Regulations | **`5 / 5`** (`DPDP: 7, GDPR: 5, ISO: 5, SOC2: 5, CERT-In: 5`) |
+| **LangGraph 2-HITL Graph** | End-to-End Execution Latency | **`274.35 ms`** |
+
+---
+
+## 4. Technology Stack
+
+| Layer | Technologies |
 |---|---|
-| Regulatory requirement extraction | 7 structured Rule 6 requirements |
-| Policy vector indexing | 7 document chunks |
-| Local LLM integration | Qwen3 4B successfully tested |
-| Evidence assessment | 3 quarterly review records evaluated |
-| Gap identification | 1 missing quarterly access-review record identified |
+| **Frontend & Visualization** | Streamlit, Altair, Pandas, Custom CSS + Floating JS Assistant |
+| **Backend API & Security** | FastAPI, Uvicorn, Pydantic, PBKDF2-HMAC-SHA256, HMAC-SHA256 Bearer RBAC |
+| **Orchestration** | LangGraph (`StateGraph`, `SqliteSaver`, `interrupt()` HITL) |
+| **RAG & Embeddings** | ChromaDB (HNSW cosine), `sentence-transformers/all-MiniLM-L6-v2`, Hybrid RRF |
+| **ML & NLP** | Scikit-learn (TF-IDF + Logistic Regression), spaCy (`en_core_web_sm`) |
+| **Local LLM & Reporting** | Ollama (`qwen3:4b`) with deterministic fallback, ReportLab PDF, PDFPlumber |
+| **DevOps & CI/CD** | Docker, Docker Compose, Nginx reverse proxy (`Dockerfile.hf`), GitHub Actions CI |
 
-These results demonstrate prototype functionality, not production-scale performance or model accuracy benchmarks.
+---
 
-## 6. Getting Started
+## 5. Quick Start
 
-### Prerequisites
-
-- Python 3.12
-- Git
-- Ollama installed locally
-- Sufficient memory to run the selected local LLM
-
-### Clone the Repository
-
-```bash
-git clone <YOUR_REPOSITORY_URL>
-cd ReguLens
-```
-
-### Create a Virtual Environment
-
+### Option A — Run Locally (Python 3.12)
 ```powershell
+git clone https://github.com/CricGautam/ReguLens.git
+cd ReguLens
+
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
 
-### Install Dependencies
-
-```powershell
 python -m pip install -r requirements.txt
-```
-Install the spaCy English language model:
-
-```powershell
 python -m spacy download en_core_web_sm
-```
 
-
-### Download the Local LLM
-
-```powershell
+# Optional: pull local LLM for live chatbot & narrative phrasing
 ollama pull qwen3:4b
+
+# Train ML models & seed SQLite + ChromaDB
+python app/ML/train_document_classifier.py
+python app/ML/train_query_router.py
+python app/ML/train_risk_severity.py
+python seed_synthetic_dataset.py
 ```
 
-Ensure the Ollama service is running.
-
-### Start the FastAPI Backend
-
+Start **Backend** (Terminal 1) and **Frontend** (Terminal 2):
 ```powershell
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload
+python -m streamlit run frontend/Home.py
 ```
+Open `http://localhost:8501` (API docs at `http://127.0.0.1:8000/docs`).
 
-Open the interactive API documentation:
-
-http://127.0.0.1:8000/docs
-
-The API supports regulatory document ingestion and processing.
-
-### Index the Sample Policy
-
-Before running RAG queries, index the included synthetic NovaCart access-control policy.
-
-From the project root, start Python:
-
-```powershell
-python
+### Option B — Run with Docker Compose
+```bash
+docker compose up --build
 ```
+- UI: `http://localhost:8501` · API Docs: `http://localhost:8000/docs`
 
-Run:
+### Demo Accounts (Password: `regulens123`)
+| Persona | Email | Role | Capabilities |
+|---|---|---|---|
+| **Aarav Mehta** | `aarav.mehta@novacart.example` | `Admin` | Full access, User/Org/Settings management, Benchmarks, Demo Reset |
+| **Priya Nair** | `priya.nair@novacart.example` | `Compliance Officer` | Assessments, Human Review, Approve/Reject Policy Drafts |
+| **Rohan Kulkarni** | `rohan.kulkarni@novacart.example` | `Reviewer` | Upload docs, Run Assessments, Submit Human Reviews, Update own remediations |
+| **Gowtham** | `gowtham@novacart.example` | `Reviewer` | Assigned owner for remediation demos (`NC-ENC-001`) |
+| **Kavya Iyer** | `kavya.iyer@novacart.example` | `Auditor` | Read-only inspection across dashboards, trackers, reports, and PDFs |
 
-```python
-from app.services.rag_service import index_documents
+---
 
-indexed_count = index_documents(
-    "data/synthetic/novacart/policies/novacart's_access_control_policy.md"
-)
+## 6. Roadmap
 
-print(f"Indexed chunks: {indexed_count}")
-```
+- [x] Multi-format ingestion (`.pdf`, `.md`, `.csv`) with spaCy/regex PII masking
+- [x] Hybrid RAG (Semantic + Lexical RRF) with calibrated `0.55` threshold
+- [x] 5-framework regulatory library (`DPDP Rule 6`, `GDPR Art. 32`, `ISO 27001`, `SOC 2`, `CERT-In`)
+- [x] LangGraph stateful workflow with 2 HITL checkpoints and cyclic feedback loops
+- [x] Custom ML models (Document Classifier, Query Router, Risk Severity) + `evaluate_production_suite.py`
+- [x] 4-role RBAC, owner-locked remediations, Audit Trail, Inherent vs. Residual Risk, and PDF exports
+- [x] Floating cross-tab RAG assistant + selective Ollama (`qwen3:4b`) executive narrative & rationale
+- [x] Docker, Docker Compose, Nginx single-port config, and GitHub Actions CI
+- [ ] Enterprise Postgres (`pgvector`) + automated SaaS evidence connectors (Okta, AWS Config, Jira)
+- [ ] Cloud Run / ECS deployment with SSO (SAML/OIDC)
 
-Expected output:
+---
 
-```text
-Indexed chunks: 7
-```
+## Disclaimer
 
-Exit Python:
-
-```python
-exit()
-```
-
-This process generates embeddings using `all-MiniLM-L6-v2` and stores them in the local ChromaDB database.
-
-The embedding model may require an internet connection for its initial download. The local ChromaDB database is excluded from Git.
-
-### Run a RAG Query
-
-After indexing the included sample policy documents, the RAG service can be called from Python:
-
-```python
-from app.services.llm_service import ask_regulens
-
-result = ask_regulens(
-    "What does NovaCart require for quarterly access reviews?"
-)
-
-print(result["answer"])
-print(result["sources"])
-```
-
-**Note:** Initial document indexing and local database setup are required before querying. Automated first-run setup is not yet available.
-
-## 7. Example Compliance Scenario
-
-ReguLens uses a fictional organization, **NovaCart**, to demonstrate compliance workflows.
-
-Example:
-
-- Regulatory context: DPDP Rule 6.
-- Internal control: NC-AC-003 — quarterly access review.
-- Evidence: quarterly access-review records.
-- Observed result: Q1 and Q2 records completed; Q3 review evidence missing.
-
-**Assessment:** Potential evidence gap requiring human review.
-
-A missing record does not, by itself, establish a legal violation. Regulatory effective dates and applicability must be considered separately.
-
-All NovaCart business data is synthetic.
-
-## 8. Development Roadmap
-
-- [x] FastAPI backend and document ingestion
-- [x] PDF extraction and document classification
-- [x] SQLite metadata and requirement storage
-- [x] Structured regulatory requirement extraction
-- [x] Local vector indexing and semantic retrieval
-- [x] Ollama and Qwen3 integration
-- [x] Initial rule-to-control evidence assessment
-- [ ] LangGraph-based multi-agent orchestration
-- [ ] Automated compliance reporting
-- [ ] Streamlit user interface
-- [ ] Evaluation and benchmarking
-- [ ] Fine-tuning experiments
-- [ ] Deployment and operational monitoring
-
-## 9. Scope and Limitations
-
-ReguLens is an independently developed prototype and is not a certified compliance assessment platform.
-
-Its outputs are intended to assist compliance analysis, not replace legal interpretation, formal audits, or human approval.
-
-The project currently uses a limited regulatory knowledge base and synthetic enterprise evidence. Broader regulatory coverage, systematic retrieval evaluation, and end-to-end agent orchestration remain future work.
-
-## 10. Project Objective
-
-To develop a reproducible, enterprise-oriented AI system that combines regulatory document intelligence, retrieval, evidence assessment, and eventually coordinated AI agents to support governance, risk, and compliance workflows.
+ReguLens is an independent engineering prototype using synthetic NovaCart business data. Outputs assist compliance analysis only—missing evidence does not independently establish a legal violation or replace formal audit/legal sign-off.
